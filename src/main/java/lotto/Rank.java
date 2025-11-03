@@ -16,19 +16,26 @@ public enum Rank {
         this.prize = prize;
     }
 
+    public long getPrize() {
+        return prize;
+    }
+
     public static Rank valueOf(int matchCount, boolean bonusMatch) {
         if (matchCount == 6) {
             return FIRST;
-        } else if (matchCount == 5 && bonusMatch) {
-            return SECOND;
-        } else if (matchCount == 5) {
-            return THIRD;
-        } else if (matchCount == 4) {
-            return FOURTH;
-        } else if (matchCount == 3) {
-            return FIFTH;
-        } else {
-            return NO_RANK;
         }
+        if (matchCount == 5 && bonusMatch) {
+            return SECOND;
+        }
+        if (matchCount == 5) {
+            return THIRD;
+        }
+        if (matchCount == 4) {
+            return FOURTH;
+        }
+        if (matchCount == 3) {
+            return FIFTH;
+        }
+        return NO_RANK;
     }
 }
